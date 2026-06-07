@@ -3,8 +3,9 @@
     
     <div class="flex min-h-screen pt-16">
         <!-- Vertical Navbar -->
-        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
-            <div class="pt-16">
+        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" 
+        id="sidebar"
+        style="overflow-y: auto; max-height: 100vh; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">            <div class="pt-16">
                 <div class="p-6">
                     <!-- Logo and Title -->
                     <div class="text-center mb-8">
@@ -30,35 +31,39 @@
                                 Home
                             </a>
                         </li>
+
                         <li>
-                            <a href="{{ route('teacher.registrations.pending') }}" 
+                            <a href="{{ route('teacher.whitelist.index') }}" 
                                class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
                                 <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                    <path fill-rule="evenodd" d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" clip-rule="evenodd"></path>
+                                    <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"></path>
                                 </svg>
-                                Student Registration
+                                Manage Whitelist
                             </a>
                         </li>
+
                         <li>
                             <a href="{{ route('teacher.research.index') }}" 
                                class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
                                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
                               </svg>
-                                Student Submission
+                                Review Research
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('teacher.students.index') }}" 
-                               class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
+                            <a href="{{ route('teacher.students.trashed') }}" 
+                               class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200 bg-blue-800">
                                 <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
                                 </svg>
                                 Student Account
                             </a>
                         </li>
+                        
                         <li>
-                            <a href="{{ route('teacher.research.browse') }}" 
+                            <a href="{{ route('teacher.research.browse') }}"
                                class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
                                <svg class="w-5 h-5 mr-3" fill="#ffffff" viewBox="0 0 2050 2050" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M830.4,1228.3q4.1,41.1,9.6,80.9c12.2,86.2,29.5,163.3,51.5,229.3,10.3,30.6,21.4,58.4,33.2,82.6a610.2,610.2,0,0,0,200.6,0c11.8-24.2,22.9-52,33.2-82.6,22-66,39.3-143.1,51.5-229.3q5.6-39.7,9.6-80.9Z"></path>
@@ -80,47 +85,44 @@
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button class="lg:hidden fixed top-4 left-4 z-50 bg-blue-900 text-white p-2 rounded-md shadow-lg" id="menu-toggle">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
 
         <!-- Main Content -->
         <div class="flex-1 lg:ml-64">
-            <!-- Page Header inside main content -->
+            <!-- Page Header inside main content - RESPONSIVE -->
             <div class="bg-white border-b border-gray-200">
-                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                <div class="max-w-7xl mx-auto py-4 sm:py-6 px-3 sm:px-6 lg:px-8">
+                    <h2 class="font-semibold text-xl sm:text-2xl text-gray-800 leading-tight">
                         {{ __('Teacher - Deactivated Student Accounts') }}
                     </h2>
+                    <p class="text-sm text-gray-600 mt-2">View-only accounts that can login but cannot upload new research.</p>
                 </div>
             </div>
 
             <!-- Original Content (Unchanged) -->
-            <div class="py-12">
-                <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <!-- Page Content - RESPONSIVE -->
+            <div class="py-4 sm:py-8">
+                <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
                     @if(session('success'))
                         <div class="mb-6 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
                             {{ session('success') }}
                         </div>
                     @endif
 
-                    <!-- Search and Filter Section -->
-                    <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
-                        <form method="GET" action="{{ route('teacher.students.trashed') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <!-- Search and Filter Section - RESPONSIVE -->
+                    <div class="bg-white p-4 sm:p-6 rounded-lg shadow-sm mb-6">
+                        <form method="GET" action="{{ route('teacher.students.trashed') }}" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                             <!-- Search -->
                             <div>
                                 <label class="block text-sm font-medium text-gray-700">Search Students</label>
                                 <input type="text" name="search" value="{{ request('search') }}" 
-                                       class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm" 
-                                       placeholder="Name, email, strand...">
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 text-sm" 
+                                    placeholder="Name, email, strand...">
                             </div>
                             
                             <!-- Strand Filter -->
                             <div>
                                 <label class="block text-sm font-medium text-gray-700">Filter by Strand</label>
-                                <select name="strand_id" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm">
+                                <select name="strand_id" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 text-sm">
                                     <option value="">All Strands</option>
                                     @foreach($strands as $strand)
                                         <option value="{{ $strand->id }}" {{ request('strand_id') == $strand->id ? 'selected' : '' }}>
@@ -132,17 +134,17 @@
                             
                             <!-- Actions -->
                             <div class="flex items-end space-x-2">
-                                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                <button type="submit" class="bg-blue-500 text-white px-3 sm:px-4 py-2 rounded hover:bg-blue-600 text-sm sm:text-base w-full sm:w-auto">
                                     Search
                                 </button>
-                                <a href="{{ route('teacher.students.trashed') }}" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+                                <a href="{{ route('teacher.students.trashed') }}" class="bg-gray-500 text-white px-3 sm:px-4 py-2 rounded hover:bg-gray-600 text-sm sm:text-base w-full sm:w-auto text-center">
                                     Clear
                                 </a>
                             </div>
 
                             <!-- View Active -->
                             <div class="flex items-end">
-                                <a href="{{ route('teacher.students.index') }}" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+                                <a href="{{ route('teacher.students.index') }}" class="bg-green-500 text-white px-3 sm:px-4 py-2 rounded hover:bg-green-600 text-sm sm:text-base w-full text-center">
                                     View Active Students
                                 </a>
                             </div>
@@ -150,68 +152,93 @@
                     </div>
 
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                        <div class="p-6 bg-white border-b border-gray-200">
-                            <div class="flex justify-between items-center mb-6">
+                        <div class="p-4 sm:p-6 bg-white border-b border-gray-200">
+                            <div class="flex justify-between items-center mb-4 sm:mb-6">
                                 <h3 class="text-lg font-semibold">
                                     Deactivated Students ({{ $students->total() }} total)
                                 </h3>
                             </div>
-
+                    
                             <div class="overflow-x-auto">
-                                <table class="min-w-full divide-y divide-gray-200">
-                                    <thead class="bg-gray-50">
-                                        <tr>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Strand</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Research Papers</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Deactivated On</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="bg-white divide-y divide-gray-200">
-                                        @forelse($students as $student)
-                                            <tr>
-                                                <td class="px-6 py-4 whitespace-nowrap">
-                                                    <div class="text-sm font-medium text-gray-900">{{ $student->display_name }}</div>
-                                                </td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $student->email }}</td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                                    {{ $student->strand->name ?? 'N/A' }}
-                                                </td>
-                                                <td class="px-6 py-4 whitespace-nowrap">
-                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                                        {{ $student->research_papers_count }}
-                                                    </span>
-                                                </td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                                    {{ $student->deleted_at->format('M j, Y g:i A') }}
-                                                </td>
-                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                                    <form action="{{ route('teacher.students.restore', $student->id) }}" method="POST" class="inline">
-                                                        @csrf
-                                                        <button type="submit" 
-                                                                onclick="return confirm('Restore {{ $student->name }}? This will reactivate their account.')"
-                                                                class="text-green-600 hover:text-green-900 bg-green-100 px-3 py-1 rounded hover:bg-green-200">
-                                                            Restore
-                                                        </button>
-                                                    </form>
-                                                </td>
-                                            </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">
-                                                    No deactivated student accounts found.
-                                                </td>
-                                            </tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
+                                <div class="inline-block min-w-full align-middle">
+                                    <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+                                        <table class="min-w-full divide-y divide-gray-300">
+                                            <thead class="bg-gray-50">
+                                                <tr>
+                                                    <th scope="col" class="px-3 py-3.5 text-left text-xs font-semibold text-gray-900 sm:px-6">Student Information</th>
+                                                    <th scope="col" class="px-3 py-3.5 text-left text-xs font-semibold text-gray-900 sm:px-6 hidden sm:table-cell">Academic Details</th>
+                                                    <th scope="col" class="px-3 py-3.5 text-left text-xs font-semibold text-gray-900 sm:px-6 hidden md:table-cell">Research Papers</th>
+                                                    <th scope="col" class="px-3 py-3.5 text-left text-xs font-semibold text-gray-900 sm:px-6 hidden lg:table-cell">Deactivated On</th>
+                                                    <th scope="col" class="px-3 py-3.5 text-left text-xs font-semibold text-gray-900 sm:px-6">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-gray-200 bg-white">
+                                                @forelse($students as $student)
+                                                    <tr class="hover:bg-gray-50 transition-colors duration-150">
+                                                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-900 sm:px-6">
+                                                            <div class="flex items-center">
+                                                                <div class="flex-shrink-0 h-8 w-8 bg-red-100 rounded-full flex items-center justify-center">
+                                                                    <svg class="h-4 w-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                                                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                                                    </svg>
+                                                                </div>
+                                                                <div class="ml-3">
+                                                                    <div class="font-medium text-gray-900 truncate max-w-[120px] sm:max-w-none">{{ $student->display_name }}</div>
+                                                                    <div class="text-gray-500 text-xs truncate max-w-[120px] sm:max-w-none">{{ $student->email }}</div>
+                                                                    <!-- MOBILE-ONLY extra info -->
+                                                                    <div class="sm:hidden mt-1 text-xs text-gray-600">
+                                                                        <div>Strand: {{ $student->strand->name ?? 'N/A' }}</div>
+                                                                        <div>Research: {{ $student->research_papers_count }} papers</div>
+                                                                        <div>Deactivated: {{ $student->updated_at->format('M j, Y') }}</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 hidden sm:table-cell sm:px-6">
+                                                            <div class="text-gray-900">{{ $student->strand->name ?? 'N/A' }}</div>
+                                                            <div class="text-gray-500 text-xs">Strand</div>
+                                                        </td>
+                                                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 hidden md:table-cell sm:px-6">
+                                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                                                {{ $student->research_papers_count }}
+                                                            </span>
+                                                            <div class="text-gray-500 text-xs mt-1">Research Papers</div>
+                                                        </td>
+                                                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 hidden lg:table-cell sm:px-6">
+                                                            <div>{{ $student->updated_at->format('M j, Y') }}</div>
+                                                            <div class="text-xs text-gray-400">{{ $student->updated_at->format('g:i A') }}</div>
+                                                        </td>
+                                                        <td class="whitespace-nowrap px-3 py-4 text-sm font-medium sm:px-6">
+                                                            <form action="{{ route('teacher.students.restore', $student->id) }}" method="POST" class="inline">
+                                                                @csrf
+                                                                @method('PATCH')
+                                                                <button type="submit" 
+                                                                        onclick="return confirm('Activate {{ $student->name }}? They will be moved back to active students and can upload research again.')"
+                                                                        class="w-full sm:w-auto bg-green-600 text-white px-3 py-2 rounded hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200 flex items-center justify-center text-xs sm:text-sm">
+                                                                    <svg class="w-3 h-3 sm:w-4 sm:h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                                                    </svg>
+                                                                    Activate
+                                                                </button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="5" class="px-3 py-4 text-center text-sm text-gray-500 sm:px-6">
+                                                            No deactivated student accounts found.
+                                                        </td>
+                                                    </tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
-
+                    
                             <!-- Pagination -->
                             @if($students->hasPages())
-                                <div class="mt-6">
+                                <div class="mt-4 sm:mt-6">
                                     {{ $students->links() }}
                                 </div>
                             @endif
@@ -227,13 +254,20 @@
 
     <script>
         // Mobile menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        });
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+        
+        // Prevent body scroll when sidebar is open on mobile
+        if (!sidebar.classList.contains('-translate-x-full')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
 
         // Close sidebar when clicking overlay
         document.getElementById('sidebar-overlay').addEventListener('click', function() {

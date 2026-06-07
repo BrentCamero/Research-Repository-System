@@ -3,8 +3,9 @@
     
     <div class="flex min-h-screen pt-16">
         <!-- Vertical Navbar -->
-        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
-            <div class="pt-16">
+        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" 
+        id="sidebar"
+        style="overflow-y: auto; max-height: 100vh; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">            <div class="pt-16">
                 <div class="p-6">
                     <!-- Logo and Title -->
                     <div class="text-center mb-8">
@@ -66,6 +67,16 @@
                             </a>
                         </li>
                         <li>
+                            <a href="{{ route('admin.tags.index') }}" 
+                               class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
+                                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M7.75 2.75a.75.75 0 00-1.5 0v14.5a.75.75 0 001.5 0V2.75zM13 17.25a.75.75 0 01-.75-.75v-14.5a.75.75 0 011.5 0v14.5a.75.75 0 01-1.5 0z"></path>
+                                    <path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.5.75a.75.75 0 00-1.5 0v6.5a.75.75 0 001.5 0v-6.5zm2-1a.75.75 0 00-1.5 0v8.5a.75.75 0 001.5 0v-8.5zm3-1a.75.75 0 00-1.5 0v10.5a.75.75 0 001.5 0V3.75zm3 1a.75.75 0 00-1.5 0v8.5a.75.75 0 001.5 0v-8.5z" clip-rule="evenodd"></path>
+                                </svg>
+                                Tag Management
+                            </a>
+                        </li>
+                        <li>
                             <a href="{{ route('admin.research.browse') }}" 
                                class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200 bg-blue-800">
                                <svg class="w-5 h-5 mr-3" fill="#ffffff" viewBox="0 0 2050 2050" xmlns="http://www.w3.org/2000/svg">
@@ -88,11 +99,6 @@
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button class="lg:hidden fixed top-4 left-4 z-50 bg-blue-900 text-white p-2 rounded-md shadow-lg" id="menu-toggle">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
 
         <!-- Main Content -->
         <div class="flex-1 lg:ml-64">
@@ -198,6 +204,121 @@
                                 </div>
                             </div>
 
+                            <!-- Research Tags -->
+                            @if($research->tags && $research->tags->count() > 0)
+                            <div class="mb-8">
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Research Tags</h3>
+                                <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                                    <div class="flex flex-wrap gap-3">
+                                        @foreach($research->tags as $tag)
+                                            <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-200 shadow-sm">
+                                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M17.493 9.086l-5.579-5.579A2 2 0 0010 2H4a2 2 0 00-2 2v6a2 2 0 00.586 1.414l5.579 5.579A2 2 0 0010 18h6a2 2 0 002-2v-6a2 2 0 00-.507-1.414zM6 7a1 1 0 100-2 1 1 0 000 2z"></path>
+                                                </svg>
+                                                {{ $tag->name }}
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                    <p class="text-sm text-blue-700 mt-4 pt-4 border-t border-blue-200">
+                                        <strong>Total Tags:</strong> {{ $research->tags->count() }} tag{{ $research->tags->count() !== 1 ? 's' : '' }}
+                                    </p>
+                                </div>
+                            </div>
+                            @else
+                            <div class="mb-8">
+                                <h3 class="text-xl font-semibold text-gray-900 mb-4">Research Tags</h3>
+                                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                    <p class="text-gray-500 text-center">No tags selected for this research paper</p>
+                                </div>
+                            </div>
+                            @endif
+
+                            <!-- Achievements/Badges -->
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Achievements & Recognition</h3>
+                                <div class="bg-gradient-to-br from-purple-50 to-blue-50 p-4 rounded-lg border border-purple-200">
+                                    @php
+                                        $achievements = $research->achievements()->orderByDesc('awarded_date')->get();
+                                    @endphp
+                                    
+                                    @if($achievements->count() > 0)
+                                        <div class="space-y-3">
+                                            @foreach($achievements as $achievement)
+                                                <div class="border border-purple-200 rounded-lg overflow-hidden hover:shadow-md transition">
+                                                    <!-- Badge Display (Always Visible) -->
+                                                    <div class="p-3 bg-white">
+                                                        <div class="flex justify-between items-start gap-4">
+                                                            <div class="flex-1">
+                                                                <h4 class="font-semibold text-gray-900">{{ $achievement->title }}</h4>
+                                                                @if($achievement->awarded_date)
+                                                                    <p class="text-xs text-gray-600">Awarded: {{ $achievement->awarded_date->format('M d, Y') }}</p>
+                                                                @endif
+                                                            </div>
+                                                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap {{ $achievement->getColorClass() }}">{{ ucfirst($achievement->color) }}</span>
+                                                        </div>
+                                                        
+                                                        <!-- Collapsible Details Toggle -->
+                                                        <div class="mt-3 flex justify-between items-center">
+                                                            <button onclick="toggleAdminAchievementDetails({{ $achievement->id }})" class="text-blue-600 hover:text-blue-800 text-sm font-medium flex items-center gap-1">
+                                                                <span>View Details</span>
+                                                                <svg id="chevron-admin-{{ $achievement->id }}" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Detailed Information (Collapsible) -->
+                                                    <div id="details-admin-{{ $achievement->id }}" class="hidden bg-gray-50 border-t border-purple-200 px-3 py-2">
+                                                        <div class="space-y-2 text-sm">
+                                                            @if($achievement->organization)
+                                                                <div>
+                                                                    <span class="font-medium text-gray-700">Organization:</span>
+                                                                    <p class="text-gray-600">{{ $achievement->organization }}</p>
+                                                                </div>
+                                                            @endif
+                                                            
+                                                            @if($achievement->award_type)
+                                                                <div>
+                                                                    <span class="font-medium text-gray-700">Award Type:</span>
+                                                                    <p class="text-gray-600">{{ ucfirst($achievement->award_type) }}</p>
+                                                                </div>
+                                                            @endif
+                                                            
+                                                            @if($achievement->description)
+                                                                <div>
+                                                                    <span class="font-medium text-gray-700">Description:</span>
+                                                                    <p class="text-gray-600">{{ $achievement->description }}</p>
+                                                                </div>
+                                                            @endif
+                                                            
+                                                            @if($achievement->notes)
+                                                                <div>
+                                                                    <span class="font-medium text-gray-700">Notes:</span>
+                                                                    <p class="text-gray-600">{{ $achievement->notes }}</p>
+                                                                </div>
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                        <button onclick="openAchievementModal({{ $research->id }})" class="mt-4 text-sm text-blue-600 hover:text-blue-800 font-medium transition inline-flex items-center gap-2">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                            Manage Achievements
+                                        </button>
+                                    @else
+                                        <p class="text-gray-500 italic text-center py-8">No achievements yet. Keep up the great work! <svg class="w-5 h-5 inline text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></p>
+                                        <div class="text-center">
+                                            <button onclick="openAchievementModal({{ $research->id }})" class="text-sm text-blue-600 hover:text-blue-800 font-medium transition inline-flex items-center gap-2">
+                                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M11.49 3.84c-.3-1.81 2.84-1.81 2.54 0l-.42 2.52h2.54c1.81 0 2.75 2.1 1.06 3.06l-2.05 1.48.41 2.54c.3 1.81-1.51 2.75-3.19 1.79L10 13.13l-2.06 1.5c-1.68.96-3.49 0-3.19-1.79l.41-2.54-2.05-1.48c-1.69-.96-.75-3.06 1.06-3.06h2.54l-.42-2.52z"></path></svg>
+                                                Add Achievement
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+
                             <!-- Approval Information -->
                             <div class="mb-6">
                                 <h3 class="text-lg font-semibold text-gray-900 mb-2">Approval Information</h3>
@@ -227,7 +348,7 @@
                             <div class="flex justify-between items-center pt-6 border-t border-gray-200">
                                 <div class="flex space-x-3">
                                     @if($research->file_path)
-                                    <a href="{{ Storage::url($research->file_path) }}" 
+                                    <a href="{{ route('research.download', $research) }}"  
                                        target="_blank"
                                        class="bg-green-600 text-white px-4 py-2 rounded-md inline-flex items-center hover:bg-green-700 transition-colors">
                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -275,18 +396,42 @@
         </div>
     </div>
 
+    <!-- Achievement Modal Component -->
+    @include('components.achievement-modal')
+
     <!-- Overlay for mobile -->
     <div class="lg:hidden fixed inset-0 bg-gray-600 bg-opacity-50 z-30 hidden" id="sidebar-overlay"></div>
 
     <script>
-        // Mobile menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
+        // Toggle achievement details
+        function toggleAdminAchievementDetails(achievementId) {
+            const details = document.getElementById(`details-admin-${achievementId}`);
+            const chevron = document.getElementById(`chevron-admin-${achievementId}`);
             
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        });
+            if (details.classList.contains('hidden')) {
+                details.classList.remove('hidden');
+                chevron.style.transform = 'rotate(180deg)';
+            } else {
+                details.classList.add('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Mobile menu toggle
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+        
+        // Prevent body scroll when sidebar is open on mobile
+        if (!sidebar.classList.contains('-translate-x-full')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
 
         // Close sidebar when clicking overlay
         document.getElementById('sidebar-overlay').addEventListener('click', function() {

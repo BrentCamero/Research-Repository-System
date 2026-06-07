@@ -22,10 +22,15 @@ class User extends Authenticatable
      */
 
     protected $fillable = [
-        'name', 'email', 'password', 
+        'name', 'email', 'password', 'lrn',
         'role', 'school_id', 'strand_id', 'is_approved',
         'registration_status', 'approved_by', 'approved_at', 'approval_notes',
-        'deleted_by', 'delete_reason', 'delete_scheduled_at'
+        'deleted_by', 'delete_reason', 'delete_scheduled_at',
+        'is_active' 
+    ];
+
+    protected $attributes = [
+        'is_active' => true, // ADD THIS - default value
     ];
 
     /**
@@ -52,8 +57,18 @@ class User extends Authenticatable
             'role' => 'string', // Role enum
             'is_approved' => 'boolean',
             'deleted_at' => 'datetime',
-            'delete_scheduled_at' => 'datetime'
+            'delete_scheduled_at' => 'datetime',
+            'is_active' => 'boolean',
         ];
+    }
+
+    public function canUploadResearch(): bool
+    {
+        return $this->is_active && 
+            $this->role === 'student' && 
+            $this->is_approved && 
+            $this->registration_status === 'approved' &&
+            is_null($this->deleted_at);
     }
 
     public function school()
@@ -68,7 +83,7 @@ class User extends Authenticatable
 
     public function researchPapers()
     {
-        return $this->hasMany(ResearchPaper::class);
+        return $this->hasMany(ResearchPaper::class, 'user_id');
     }
     
     // Relationship to approver
@@ -95,19 +110,28 @@ class User extends Authenticatable
     // Check if user is active
     public function getIsActiveAttribute(): bool
     {
-        return is_null($this->deleted_at);
+        // If the user is soft deleted, they're not active
+        if (!is_null($this->deleted_at)) {
+            return false;
+        }
+
+        // Otherwise, return the database column value (default to true if not set)
+        return (bool) ($this->attributes['is_active'] ?? true);
     }
 
     // Scope for active users only
     public function scopeActive($query)
     {
-        return $query->whereNull('deleted_at');
+        return $query->whereNull('deleted_at')
+                    ->where('is_active', true);
     }
+    
 
     // Scope for inactive (deleted) users
     public function scopeInactive($query)
     {
-        return $query->whereNotNull('deleted_at');
+        return $query->whereNull('deleted_at')
+                    ->where('is_active', false);
     }
 
     // Scope for users from a specific school

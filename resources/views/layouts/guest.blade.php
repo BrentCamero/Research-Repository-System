@@ -14,20 +14,8 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 bg-gray-100 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    {{-- Replace with your custom logo --}}
-        <img src="{{ asset('images/logo_AlamDivCity-Photoroom.png') }}" 
-        alt="Research Repository System" 
-        class="w-20 h-20 object-contain">
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
-        </div>
+    <body class="font-sans text-gray-900 antialiased">
+        <!-- COMPLETELY REMOVED ALL CONTAINERS - FULL SCREEN CONTROL -->
+        {{ $slot }}
     </body>
 </html>

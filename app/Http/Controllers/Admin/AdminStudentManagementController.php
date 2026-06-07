@@ -67,14 +67,14 @@ class AdminStudentManagementController extends Controller
         ->whereNull('deleted_at')
         ->findOrFail($id);
 
-    // Use save() instead of update()
-    $student->deleted_by = auth()->id();
-    $student->deleted_at = now();
+    // SET TO VIEW-ONLY instead of soft delete
+    $student->is_active = false;
     $student->save();
+
 
     // AUTO-REDIRECT
     return redirect()->route('admin.students.index')
-        ->with('success', 'Student account has been deactivated');
+        ->with('success', 'Student account has been deactivated to view-only mode');
 }
 
 
@@ -120,19 +120,17 @@ class AdminStudentManagementController extends Controller
 
     public function restore($id)
 {
-    $student = User::onlyTrashed()
-        ->where('role', 'student')
+    $student = User::where('role', 'student')
+        ->whereNull('deleted_at')
         ->findOrFail($id);
 
-    // Use save() instead of update()
-    $student->deleted_at = null;
-    $student->deleted_by = null;
-    $student->delete_reason = null;
-    $student->delete_scheduled_at = null;
+
+    // RESTORE FULL ACCESS
+    $student->is_active = true;
     $student->save();
 
     // AUTO-REDIRECT
     return redirect()->route('admin.students.trashed')
-        ->with('success', 'Student account has been restored');
+        ->with('success', 'Student account has been activated with full access');
 }
 }

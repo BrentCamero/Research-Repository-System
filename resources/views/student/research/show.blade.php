@@ -1,10 +1,11 @@
 <x-app-layout>
-    <!-- Remove the header slot and move it to main content -->
+    <!-- Remove the header slot since we're adding our own header -->
     
     <div class="flex min-h-screen pt-16">
         <!-- Vertical Navbar -->
-        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
-            <div class="pt-16">
+        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" 
+        id="sidebar"
+        style="overflow-y: auto; max-height: 100vh; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">            <div class="pt-16">
                 <div class="p-6">
                     <!-- Logo and Title -->
                     <div class="text-center mb-8">
@@ -30,12 +31,12 @@
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('research.create') }}" 
+                            <a href="{{ route('research.proposal.create') }}" 
                                class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
                                 <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path>
                                 </svg>
-                                Upload
+                                Write Research
                             </a>
                         </li>
                         <li>
@@ -70,11 +71,6 @@
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button class="lg:hidden fixed top-4 left-4 z-50 bg-blue-900 text-white p-2 rounded-md shadow-lg" id="menu-toggle">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
 
         <!-- Main Content -->
         <div class="flex-1 lg:ml-64">
@@ -85,84 +81,220 @@
                         Research Paper Details
                     </h1>
                     <p class="text-gray-600 mt-1">
-                        View detailed information about this research paper.
+                        Viewing research paper details
                     </p>
                 </div>
             </div>
 
-            <!-- Research Paper Details Content -->
+            <!-- Original Content (Unchanged) -->
             <div class="py-8">
                 <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-                    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                        <div class="p-8">
-                            <!-- Back Button -->
-                            <a href="{{ route('student.research.index') }}" 
-                               class="text-blue-600 hover:text-blue-800 mb-6 inline-flex items-center transition-colors duration-200">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                                </svg>
-                                Back to Research Library
-                            </a>
+                    
 
-                            <!-- Paper Details -->
-                            <div class="mb-8">
-                                <h1 class="text-3xl font-bold text-gray-900 mb-4 leading-tight">{{ $researchPaper->title }}</h1>
-                                
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600 mb-6 bg-gray-50 p-4 rounded-lg">
-                                    <div class="flex items-center">
-                                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span><strong>Author:</strong> {{ $researchPaper->user->name ?? 'Unknown Author' }}</span>
+                    <!-- Research Paper Card -->
+                    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                        <div class="p-6">
+                            <!-- Header with school info -->
+                            <div class="flex justify-between items-start mb-6">
+                                <div>
+                                    <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full font-medium ml-2">
+                                        <i class="fas fa-school mr-1"></i>{{ $researchPaper->user->school->name ?? 'No School' }}
+                                    </span>
+                                </div>
+                                <div class="text-right text-sm text-gray-500">
+                                    <div>Research ID: {{ $researchPaper->research_id ?? 'N/A' }}</div>
+                                    <div>Research Year: {{ $researchPaper->research_year ?? 'N/A' }}</div>
+                                    @if($researchPaper->approvedBy)
+                                        <div>Approved by: {{ $researchPaper->approvedBy->name }}</div>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <!-- Title -->
+                            <h1 class="text-2xl font-bold text-gray-900 mb-4">{{ $researchPaper->title }}</h1>
+
+                            <!-- Author & Strand Info -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 p-4 bg-gray-50 rounded-lg">
+                                <div>
+                                    <h4 class="font-semibold text-gray-700 mb-2">Author Information</h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-user mr-2 text-gray-500 w-4"></i>
+                                            <span class="text-gray-600">{{ $researchPaper->user->name }}</span>
+                                            @if($researchPaper->user->trashed())
+                                                <span class="bg-gray-500 text-white text-xs px-2 py-1 rounded ml-2">Former Student</span>
+                                            @endif
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-graduation-cap mr-2 text-gray-500 w-4"></i>
+                                            <span class="text-gray-600">{{ $researchPaper->user->strand->name ?? 'No Strand' }}</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-school mr-2 text-gray-500 w-4"></i>
+                                            <span class="text-gray-600">{{ $researchPaper->user->school->name ?? 'No School' }}</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center">
-                                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span><strong>School:</strong> {{ $researchPaper->user->school->name ?? 'No School' }}</span>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
-                                            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"></path>
-                                        </svg>
-                                        <span><strong>Strand:</strong> {{ $researchPaper->user->strand->name ?? 'N/A' }}</span>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span><strong>Published:</strong> {{ $researchPaper->created_at->format('F j, Y g:i A') }}</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-700 mb-2">Research Details</h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-calendar mr-2 text-gray-500 w-4"></i>
+                                            <span class="text-gray-600">Submitted: {{ $researchPaper->created_at->format('F j, Y g:i A') }}</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-clock mr-2 text-gray-500 w-4"></i>
+                                            <span class="text-gray-600">Last updated: {{ $researchPaper->updated_at->format('F j, Y g:i A') }}</span>
+                                        </div>
+                                        @if($researchPaper->file_path)
+                                        <div class="flex items-center">
+                                            <i class="fas fa-file-pdf mr-2 text-red-500 w-4"></i>
+                                            <span class="text-gray-600">PDF document available</span>
+                                        </div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Abstract -->
-                            <div class="mb-8">
-                                <h2 class="text-xl font-semibold mb-4 text-gray-900 border-b pb-2">Abstract</h2>
-                                <p class="text-gray-700 leading-relaxed text-lg">{{ $researchPaper->abstract }}</p>
+                            <!-- Abstract Only -->
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Abstract</h3>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <p class="text-gray-700 leading-relaxed whitespace-pre-line">{{ $researchPaper->abstract }}</p>
+                                </div>
                             </div>
 
-                            <!-- Research Members -->
-                            @if($researchPaper->members)
+                            <!-- Research Tags -->
+                            @if($researchPaper->tags && $researchPaper->tags->count() > 0)
                             <div class="mb-8">
-                                <h3 class="text-xl font-semibold mb-4 text-gray-900 border-b pb-2">Research Members</h3>
-                                <p class="text-gray-600 whitespace-pre-line bg-gray-50 p-4 rounded-lg">{{ $researchPaper->members }}</p>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Research Tags</h3>
+                                <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                                    <div class="flex flex-wrap gap-3">
+                                        @foreach($researchPaper->tags as $tag)
+                                            <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-200 shadow-sm">
+                                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M17.493 9.086l-5.579-5.579A2 2 0 0010 2H4a2 2 0 00-2 2v6a2 2 0 00.586 1.414l5.579 5.579A2 2 0 0010 18h6a2 2 0 002-2v-6a2 2 0 00-.507-1.414zM6 7a1 1 0 100-2 1 1 0 000 2z"></path>
+                                                </svg>
+                                                {{ $tag->name }}
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                    <p class="text-sm text-blue-700 mt-4 pt-4 border-t border-blue-200">
+                                        <strong>Total Tags:</strong> {{ $researchPaper->tags->count() }} tag{{ $researchPaper->tags->count() !== 1 ? 's' : '' }}
+                                    </p>
+                                </div>
+                            </div>
+                            @else
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Research Tags</h3>
+                                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                    <p class="text-gray-500 text-center">No tags selected for this research paper</p>
+                                </div>
                             </div>
                             @endif
 
-                            <!-- Download Section -->
-                            <div class="border-t pt-8">
-                                <h3 class="text-lg font-semibold mb-4 text-gray-900">Download Research Paper</h3>
-                                <a href="{{ Storage::url($researchPaper->file_path) }}" target="_blank"
-                                   class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 inline-flex items-center transition-colors duration-200 shadow-md">
-                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                                    </svg>
-                                    Download PDF Document
+                            <!-- Achievements/Badges -->
+                            <div class="mb-8">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Achievements & Recognition</h3>
+                                <div class="bg-gradient-to-br from-purple-50 to-blue-50 p-4 rounded-lg border border-purple-200">
+                                    @php
+                                        $achievements = $researchPaper->achievements()->orderByDesc('awarded_date')->get();
+                                    @endphp
+                                    
+                                    @if($achievements->count() > 0)
+                                        <div class="space-y-4">
+                                            @foreach($achievements as $achievement)
+                                                <div class="border border-purple-200 rounded-lg overflow-hidden hover:shadow-md transition">
+                                                    <!-- Badge Display (Always Visible) -->
+                                                    <div class="p-4 bg-white">
+                                                        <div class="flex justify-between items-start gap-4">
+                                                            <div class="flex-1">
+                                                                <h4 class="font-semibold text-gray-900">{{ $achievement->title }}</h4>
+                                                                @if($achievement->awarded_date)
+                                                                    <p class="text-xs text-gray-600">Awarded: {{ $achievement->awarded_date->format('M d, Y') }}</p>
+                                                                @endif
+                                                            </div>
+                                                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap {{ $achievement->getColorClass() }}">{{ ucfirst($achievement->color) }}</span>
+                                                        </div>
+                                                        
+                                                        <!-- Collapsible Details Toggle -->
+                                                        <div class="mt-3 flex justify-between items-center">
+                                                            <button onclick="toggleStudentAchievementDetails({{ $achievement->id }})" class="text-blue-600 hover:text-blue-800 text-sm font-medium flex items-center gap-1">
+                                                                <span>View Details</span>
+                                                                <svg id="chevron-student-{{ $achievement->id }}" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Detailed Information (Collapsible) -->
+                                                    <div id="details-student-{{ $achievement->id }}" class="hidden bg-gray-50 border-t border-purple-200 px-4 py-3">
+                                                        <div class="space-y-2 text-sm">
+                                                            @if($achievement->organization)
+                                                                <div>
+                                                                    <span class="font-medium text-gray-700">Organization:</span>
+                                                                    <p class="text-gray-600">{{ $achievement->organization }}</p>
+                                                                </div>
+                                                            @endif
+                                                            
+                                                            @if($achievement->award_type)
+                                                                <div>
+                                                                    <span class="font-medium text-gray-700">Award Type:</span>
+                                                                    <p class="text-gray-600">{{ ucfirst($achievement->award_type) }}</p>
+                                                                </div>
+                                                            @endif
+                                                            
+                                                            @if($achievement->description)
+                                                                <div>
+                                                                    <span class="font-medium text-gray-700">Description:</span>
+                                                                    <p class="text-gray-600">{{ $achievement->description }}</p>
+                                                                </div>
+                                                            @endif
+                                                            
+                                                            @if($achievement->notes)
+                                                                <div>
+                                                                    <span class="font-medium text-gray-700">Notes:</span>
+                                                                    <p class="text-gray-600">{{ $achievement->notes }}</p>
+                                                                </div>
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @else
+                                        <p class="text-gray-500 italic text-center py-8">No achievements yet. Keep up the great work! 🌟</p>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <!-- Library Access Notice -->
+                            <div class="mb-6">
+                                <div class="bg-amber-50 p-6 rounded-lg border-l-4 border-amber-400">
+                                    <div class="flex items-start">
+                                        <svg class="w-6 h-6 text-amber-600 mr-4 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        <div>
+                                            <h4 class="text-lg font-semibold text-amber-900 mb-2">Full Research Paper Access</h4>
+                                            <p class="text-amber-800">
+                                                To view the complete research paper including chapters, methodology, results, and conclusions, please visit your school's physical library. The library maintains physical copies of all approved research papers for your reference.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex justify-end pt-6 border-t border-gray-200">
+                                <a href="{{ route('student.research.index') }}" 
+                                class="bg-gray-500 text-white px-4 py-2 rounded-md inline-flex items-center hover:bg-gray-600 transition-colors">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                                </svg>
+                                    Back to List
                                 </a>
-                                <p class="text-sm text-gray-500 mt-2">
-                                    Click to download the complete research paper in PDF format.
-                                </p>
                             </div>
                         </div>
                     </div>
@@ -175,14 +307,35 @@
     <div class="lg:hidden fixed inset-0 bg-gray-600 bg-opacity-50 z-30 hidden" id="sidebar-overlay"></div>
 
     <script>
-        // Mobile menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
+        // Toggle achievement details
+        function toggleStudentAchievementDetails(achievementId) {
+            const details = document.getElementById(`details-student-${achievementId}`);
+            const chevron = document.getElementById(`chevron-student-${achievementId}`);
             
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        });
+            if (details.classList.contains('hidden')) {
+                details.classList.remove('hidden');
+                chevron.style.transform = 'rotate(180deg)';
+            } else {
+                details.classList.add('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Mobile menu toggle
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+        
+        // Prevent body scroll when sidebar is open on mobile
+        if (!sidebar.classList.contains('-translate-x-full')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
 
         // Close sidebar when clicking overlay
         document.getElementById('sidebar-overlay').addEventListener('click', function() {

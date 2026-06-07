@@ -3,8 +3,9 @@
     
     <div class="flex min-h-screen pt-16">
         <!-- Vertical Navbar -->
-        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
-            <div class="pt-16">
+        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" 
+        id="sidebar"
+        style="overflow-y: auto; max-height: 100vh; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">            <div class="pt-16">
                 <div class="p-6">
                     <!-- Logo and Title -->
                     <div class="text-center mb-8">
@@ -30,13 +31,15 @@
                                 Home
                             </a>
                         </li>
+
                         <li>
-                            <a href="{{ route('teacher.registrations.pending') }}" 
-                               class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200 bg-blue-800">
+                            <a href="{{ route('teacher.whitelist.index') }}" 
+                               class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
                                 <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                    <path fill-rule="evenodd" d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" clip-rule="evenodd"></path>
+                                    <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"></path>
                                 </svg>
-                                Student Registration
+                                Manage Whitelist
                             </a>
                         </li>
                         <li>
@@ -45,7 +48,7 @@
                                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
                               </svg>
-                                Student Submission
+                                Review Research
                             </a>
                         </li>
                         <li>
@@ -80,31 +83,26 @@
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button class="lg:hidden fixed top-4 left-4 z-50 bg-blue-900 text-white p-2 rounded-md shadow-lg" id="menu-toggle">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
 
         <!-- Main Content -->
         <div class="flex-1 lg:ml-64">
-            <!-- Page Header inside main content -->
+            <!-- Page Header inside main content - RESPONSIVE -->
             <div class="bg-white border-b border-gray-200">
-                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                    <h1 class="text-2xl font-bold text-gray-900">
-                        Pending Student Registrations
+                <div class="max-w-7xl mx-auto py-4 sm:py-6 px-3 sm:px-6 lg:px-8">
+                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">
+                        Student Registration Status
                     </h1>
-                    <p class="text-gray-600 mt-1">
-                        Approve student accounts for {{ Auth::user()->school->name ?? 'your school' }}
+                    <p class="text-gray-600 mt-1 text-sm sm:text-base">
+                        Students from {{ Auth::user()->school->name ?? 'your school' }} whitelist are automatically approved upon registration
                     </p>
                 </div>
             </div>
 
             <!-- Page Content -->
-            <div class="py-8">
-                <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="py-4 sm:py-8">
+                <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                        <div class="p-6 text-gray-900">
+                        <div class="p-4 sm:p-6 text-gray-900">
                             @if(session('success'))
                                 <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
                                     {{ session('success') }}
@@ -119,105 +117,121 @@
 
                             @if($pendingStudents->isEmpty())
                                 <div class="text-center py-12">
-                                    <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                    <svg class="w-16 h-16 text-green-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                     </svg>
-                                    <h3 class="text-lg font-semibold text-gray-600 mb-2">No Pending Registrations</h3>
-                                    <p class="text-gray-500">All student registrations have been processed.</p>
+                                    <h3 class="text-lg font-semibold text-gray-600 mb-2">All Registrations Auto-Approved</h3>
+                                    <p class="text-gray-500 mb-6">Students in your whitelist are automatically approved when they register with a valid LRN.</p>
+                                    <a href="{{ route('teacher.students.index') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        View All Students
+                                    </a>
                                 </div>
                             @else
                                 <!-- Statistics -->
-                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                                        <div class="text-2xl font-bold text-blue-600">{{ $pendingStudents->count() }}</div>
-                                        <div class="text-sm text-blue-700">Pending Registrations</div>
+                                <!-- Statistics - RESPONSIVE -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6">
+                                    <div class="bg-blue-50 p-3 sm:p-4 rounded-lg border border-blue-200">
+                                        <div class="text-xl sm:text-2xl font-bold text-blue-600">{{ $pendingStudents->count() }}</div>
+                                        <div class="text-xs sm:text-sm text-blue-700">Pending Registrations</div>
                                     </div>
-                                    <div class="bg-green-50 p-4 rounded-lg border border-green-200">
-                                        <div class="text-2xl font-bold text-green-600">
+                                    <div class="bg-green-50 p-3 sm:p-4 rounded-lg border border-green-200">
+                                        <div class="text-xl sm:text-2xl font-bold text-green-600">
                                             {{ App\Models\User::where('school_id', Auth::user()->school_id)
                                                 ->where('role', 'student')
                                                 ->where('registration_status', 'approved')
                                                 ->whereNull('deleted_at')
                                                 ->count() }}
                                         </div>
-                                        <div class="text-sm text-green-700">Approved Students</div>
+                                        <div class="text-xs sm:text-sm text-green-700">Approved Students</div>
                                     </div>
-                                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
-                                        <div class="text-2xl font-bold text-gray-600">
+                                    <div class="bg-gray-50 p-3 sm:p-4 rounded-lg border border-gray-200">
+                                        <div class="text-xl sm:text-2xl font-bold text-gray-600">
                                             {{ App\Models\User::where('school_id', Auth::user()->school_id)
                                                 ->where('role', 'student')
-                                                ->where('registration_status', '!=', 'rejected') // ← Exclude rejected
+                                                ->where('registration_status', '!=', 'rejected')
                                                 ->whereNull('deleted_at')
                                                 ->count() }}
                                         </div>
-                                        <div class="text-sm text-gray-700">Active Students</div>
+                                        <div class="text-xs sm:text-sm text-gray-700">Active Students</div>
                                     </div>
                                 </div>
 
                                 <!-- Students Table -->
-                                <div class="overflow-x-auto">
-                                    <table class="min-w-full bg-white border border-gray-200">
-                                        <thead>
-                                            <tr class="bg-gray-50">
-                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student Information</th>
-                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Academic Details</th>
-                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Registration Date</th>
-                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody class="divide-y divide-gray-200">
-                                            @foreach($pendingStudents as $student)
-                                                <tr class="hover:bg-gray-50 transition-colors duration-150">
-                                                    <td class="px-6 py-4 whitespace-nowrap">
-                                                        <div class="flex items-center">
-                                                            <div class="flex-shrink-0 h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center">
-                                                                <svg class="h-6 w-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                                                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
-                                                                </svg>
-                                                            </div>
-                                                            <div class="ml-4">
-                                                                <div class="text-sm font-medium text-gray-900">{{ $student->name }}</div>
-                                                                <div class="text-sm text-gray-500">{{ $student->email }}</div>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="px-6 py-4 whitespace-nowrap">
-                                                        <div class="text-sm text-gray-900">{{ $student->strand->name ?? 'No Strand' }}</div>
-                                                        <div class="text-sm text-gray-500">Grade Level</div>
-                                                    </td>
-                                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                                        {{ $student->created_at->format('M d, Y') }}
-                                                        <div class="text-xs text-gray-400">{{ $student->created_at->diffForHumans() }}</div>
-                                                    </td>
-                                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                                        <div class="flex space-x-2">
-                                                            <form action="{{ route('teacher.registrations.approve', $student) }}" method="POST" class="inline">
-                                                                @csrf
-                                                                <button type="submit" 
-                                                                        class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200 flex items-center">
-                                                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                                                    </svg>
-                                                                    Approve
-                                                                </button>
-                                                            </form>
-                                                            <form action="{{ route('teacher.registrations.reject', $student) }}" method="POST" class="inline">
-                                                                @csrf
-                                                                <button type="submit" 
-                                                                        class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200 flex items-center">
-                                                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
-                                                                    </svg>
-                                                                    Reject
-                                                                </button>
-                                                            </form>
-                                                        </div>
-                                                    </td>
+                                <!-- Students Table - RESPONSIVE -->
+                            <div class="overflow-x-auto">
+                                <div class="inline-block min-w-full align-middle">
+                                    <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+                                        <table class="min-w-full divide-y divide-gray-300">
+                                            <thead class="bg-gray-50">
+                                                <tr>
+                                                    <th scope="col" class="px-3 py-3.5 text-left text-xs font-semibold text-gray-900 sm:px-6">Student Information</th>
+                                                    <th scope="col" class="px-3 py-3.5 text-left text-xs font-semibold text-gray-900 sm:px-6 hidden sm:table-cell">Academic Details</th>
+                                                    <th scope="col" class="px-3 py-3.5 text-left text-xs font-semibold text-gray-900 sm:px-6 hidden md:table-cell">Registration Date</th>
+                                                    <th scope="col" class="px-3 py-3.5 text-left text-xs font-semibold text-gray-900 sm:px-6">Actions</th>
                                                 </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
+                                            </thead>
+                                            <tbody class="divide-y divide-gray-200 bg-white">
+                                                @foreach($pendingStudents as $student)
+                                                    <tr class="hover:bg-gray-50 transition-colors duration-150">
+                                                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-900 sm:px-6">
+                                                            <div class="flex items-center">
+                                                                <div class="flex-shrink-0 h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                                                    <svg class="h-4 w-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                                                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                                                    </svg>
+                                                                </div>
+                                                                <div class="ml-3">
+                                                                    <div class="font-medium text-gray-900">{{ $student->name }}</div>
+                                                                    <div class="text-gray-500 text-xs">{{ $student->email }}</div>
+                                                                    <div class="sm:hidden mt-1 text-xs text-gray-600">
+                                                                        <div>Strand: {{ $student->strand->name ?? 'No Strand' }}</div>
+                                                                        <div>Registered: {{ $student->created_at->format('M d, Y') }}</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 hidden sm:table-cell sm:px-6">
+                                                            <div class="text-gray-900">{{ $student->strand->name ?? 'No Strand' }}</div>
+                                                            <div class="text-gray-500 text-xs">Grade Level</div>
+                                                        </td>
+                                                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 hidden md:table-cell sm:px-6">
+                                                            <div>{{ $student->created_at->format('M d, Y') }}</div>
+                                                            <div class="text-xs text-gray-400">{{ $student->created_at->diffForHumans() }}</div>
+                                                        </td>
+                                                        <td class="whitespace-nowrap px-3 py-4 text-sm font-medium sm:px-6">
+                                                            <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-2 sm:space-y-0">
+                                                                <form action="{{ route('teacher.registrations.approve', $student) }}" method="POST" class="inline">
+                                                                    @csrf
+                                                                    <button type="submit" 
+                                                                            class="w-full sm:w-auto bg-green-600 text-white px-3 py-2 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200 flex items-center justify-center text-xs sm:text-sm">
+                                                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                                                        </svg>
+                                                                        Approve
+                                                                    </button>
+                                                                </form>
+                                                                <form action="{{ route('teacher.registrations.reject', $student) }}" method="POST" class="inline">
+                                                                    @csrf
+                                                                    <button type="submit" 
+                                                                            class="w-full sm:w-auto bg-red-600 text-white px-3 py-2 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200 flex items-center justify-center text-xs sm:text-sm">
+                                                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                                                                        </svg>
+                                                                        Reject
+                                                                    </button>
+                                                                </form>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
+                            </div>
                             @endif
                         </div>
                     </div>
@@ -231,13 +245,20 @@
 
     <script>
         // Mobile menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        });
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+        
+        // Prevent body scroll when sidebar is open on mobile
+        if (!sidebar.classList.contains('-translate-x-full')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
 
         // Close sidebar when clicking overlay
         document.getElementById('sidebar-overlay').addEventListener('click', function() {

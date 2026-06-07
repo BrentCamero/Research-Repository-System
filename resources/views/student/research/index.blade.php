@@ -3,8 +3,9 @@
     
     <div class="flex min-h-screen pt-16">
         <!-- Vertical Navbar -->
-        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
-            <div class="pt-16">
+        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" 
+        id="sidebar"
+        style="overflow-y: auto; max-height: 100vh; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">            <div class="pt-16">
                 <div class="p-6">
                     <!-- Logo and Title -->
                     <div class="text-center mb-8">
@@ -30,12 +31,12 @@
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('research.create') }}" 
+                            <a href="{{ route('research.proposal.create') }}" 
                                class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
                                 <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path>
                                 </svg>
-                                Upload
+                                Write Research
                             </a>
                         </li>
                         <li>
@@ -70,11 +71,6 @@
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button class="lg:hidden fixed top-4 left-4 z-50 bg-blue-900 text-white p-2 rounded-md shadow-lg" id="menu-toggle">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
 
         <!-- Main Content -->
         <div class="flex-1 lg:ml-64">
@@ -174,14 +170,34 @@
                                         {{ \Illuminate\Support\Str::limit($paper->abstract, 150) }}
                                     </p>
 
-                                    <div class="flex justify-between items-center">
+                                    <div class="flex space-x-4 text-sm text-gray-500 mt-4">
+                                        <span class="flex items-center">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                            </svg>
+                                            {{ $paper->view_count }} views
+                                        </span>
+                                        <span class="flex items-center">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                            </svg>
+                                            {{ $paper->download_count }} downloads
+                                        </span>
+                                        
                                         <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full font-medium">
                                             Approved
                                         </span>
+                                    </div>
+
+                                    <div class="flex justify-between items-center">
                                         <a href="{{ route('student.research.show', $paper) }}" 
-                                           class="text-blue-600 hover:text-blue-800 text-sm font-medium transition-colors duration-200">
-                                            Read More →
-                                        </a>
+                                            class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-sm font-medium transition-colors duration-200 inline-flex items-center">
+                                                <span>View Details</span>
+                                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                                </svg>
+                                            </a>
                                     </div>
                                 </div>
                             </div>
@@ -213,13 +229,20 @@
 
     <script>
         // Mobile menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        });
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+        
+        // Prevent body scroll when sidebar is open on mobile
+        if (!sidebar.classList.contains('-translate-x-full')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
 
         // Close sidebar when clicking overlay
         document.getElementById('sidebar-overlay').addEventListener('click', function() {

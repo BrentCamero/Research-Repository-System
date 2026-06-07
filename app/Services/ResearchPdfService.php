@@ -7,31 +7,33 @@ use Illuminate\Support\Facades\Storage;
 
 class ResearchPdfService
 {
-    public function fixPdfAlignment($htmlContent)
+    // SIMPLE PRACTICAL SOLUTION: Make all images work reasonably in PDF
+    private function fixImagesForPdf($htmlContent)
     {
-        // More comprehensive alignment fixes
-        $replacements = [
-            // Quill.js classes to inline styles
-            'class="ql-align-center"' => 'style="text-align: center !important;"',
-            'class="ql-align-right"' => 'style="text-align: right !important;"',
-            'class="ql-align-justify"' => 'style="text-align: justify !important;"',
-            'class="ql-align-left"' => 'style="text-align: left !important;"',
+        // Just ensure all images have proper sizing and basic alignment
+        $fixedHtml = preg_replace_callback('/<img([^>]*)>/i', function($matches) {
+            $imgTag = $matches[0];
             
-            // Also handle any inline styles that might be overriding
-            'text-align: center;' => 'text-align: center !important;',
-            'text-align: right;' => 'text-align: right !important;',
-            'text-align: justify;' => 'text-align: justify !important;',
-            'text-align: left;' => 'text-align: left !important;',
+            // Add basic styles if not present
+            if (!str_contains($imgTag, 'style="')) {
+                $imgTag = str_replace('<img', '<img style="max-width: 100%; height: auto;"', $imgTag);
+            } elseif (!str_contains($imgTag, 'max-width')) {
+                $imgTag = preg_replace('/style="([^"]*)"/', 'style="$1; max-width: 100%; height: auto;"', $imgTag);
+            }
             
-            // Handle different quote styles
-            "class='ql-align-center'" => "style='text-align: center !important;'",
-            "class='ql-align-right'" => "style='text-align: right !important;'",
-            "class='ql-align-justify'" => "style='text-align: justify !important;'",
-            "class='ql-align-left'" => "style='text-align: left !important;'",
-        ];
-        
-        $fixedHtml = str_replace(array_keys($replacements), array_values($replacements), $htmlContent);
-        
+            // For PDF, wrap in simple centered table (DomPDF works better with tables)
+            $wrappedImage = '
+            <table style="width: 100%; margin: 10px 0;">
+                <tr>
+                    <td style="text-align: center;">
+                        ' . $imgTag . '
+                    </td>
+                </tr>
+            </table>';
+            
+            return $wrappedImage;
+        }, $htmlContent);
+
         return $fixedHtml;
     }
 
@@ -53,9 +55,12 @@ class ResearchPdfService
                 $researchData->research_year = now()->year;
             }
 
-            // Fix alignment in content before generating PDF
-            if (isset($researchData->content)) {
-                $researchData->content = $this->fixPdfAlignment($researchData->content);
+            // Process all content sections for basic image compatibility
+            $sections = ['abstract', 'chapter1', 'chapter2', 'chapter3', 'chapter4', 'chapter5', 'references'];
+            foreach ($sections as $section) {
+                if (isset($researchData->$section)) {
+                    $researchData->$section = $this->fixImagesForPdf($researchData->$section);
+                }
             }
 
             $data = [
@@ -64,42 +69,28 @@ class ResearchPdfService
                 'generated_at' => now()->format('F j, Y g:i A')
             ];
 
-            \Log::info('Loading PDF view with data');
+            \Log::info('Loading PDF view with structured sections data');
 
-            // Generate PDF with better options for CSS
+            // Generate PDF
             $pdf = Pdf::loadView('research.pdf-template', $data)
                 ->setPaper('a4', 'portrait')
                 ->setOption('isHtml5ParserEnabled', true)
                 ->setOption('isRemoteEnabled', true)
-                ->setOption('isPhpEnabled', true)
-                ->setOption('defaultFont', 'Arial')
-                ->setOption('defaultMediaType', 'all')
-                ->setOption('isFontSubsettingEnabled', true);
-
-            \Log::info('PDF generated, now saving to storage');
+                ->setOption('defaultFont', 'Arial');
 
             // Save PDF to storage
             $filename = 'research_paper_' . time() . '_' . uniqid() . '.pdf';
             $filePath = 'research_papers/' . $filename;
-            
-            // Ensure directory exists
+
             Storage::disk('public')->makeDirectory('research_papers');
-            
-            // Save the PDF
             Storage::disk('public')->put($filePath, $pdf->output());
-            
+
             \Log::info('PDF saved successfully: ' . $filePath);
-            
-            // Verify file was created
-            if (!Storage::disk('public')->exists($filePath)) {
-                throw new \Exception('PDF file was not created in storage');
-            }
-            
+
             return $filePath;
 
         } catch (\Exception $e) {
-            \Log::error('PDF Generation Error in Service: ' . $e->getMessage());
-            \Log::error('Stack trace: ' . $e->getTraceAsString());
+            \Log::error('PDF Generation Error: ' . $e->getMessage());
             throw new \Exception('PDF Generation failed: ' . $e->getMessage());
         }
     }

@@ -3,8 +3,9 @@
     
     <div class="flex min-h-screen pt-16">
         <!-- Vertical Navbar -->
-        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
-            <div class="pt-16">
+        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" 
+        id="sidebar"
+        style="overflow-y: auto; max-height: 100vh; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">            <div class="pt-16">
                 <div class="p-6">
                     <!-- Logo and Title -->
                     <div class="text-center mb-8">
@@ -66,6 +67,16 @@
                             </a>
                         </li>
                         <li>
+                            <a href="{{ route('admin.tags.index') }}" 
+                               class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
+                                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M7.75 2.75a.75.75 0 00-1.5 0v14.5a.75.75 0 001.5 0V2.75zM13 17.25a.75.75 0 01-.75-.75v-14.5a.75.75 0 011.5 0v14.5a.75.75 0 01-1.5 0z"></path>
+                                    <path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.5.75a.75.75 0 00-1.5 0v6.5a.75.75 0 001.5 0v-6.5zm2-1a.75.75 0 00-1.5 0v8.5a.75.75 0 001.5 0v-8.5zm3-1a.75.75 0 00-1.5 0v10.5a.75.75 0 001.5 0V3.75zm3 1a.75.75 0 00-1.5 0v8.5a.75.75 0 001.5 0v-8.5z" clip-rule="evenodd"></path>
+                                </svg>
+                                Tag Management
+                            </a>
+                        </li>
+                        <li>
                             <a href="{{ route('admin.research.browse') }}" 
                                class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
                                <svg class="w-5 h-5 mr-3" fill="#ffffff" viewBox="0 0 2050 2050" xmlns="http://www.w3.org/2000/svg">
@@ -82,17 +93,12 @@
                                 Browse
                             </a>
                         </li>
-                    </ul>
+                        
                 </div>
             </div>
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button class="lg:hidden fixed top-4 left-4 z-50 bg-blue-900 text-white p-2 rounded-md shadow-lg" id="menu-toggle">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
 
         <!-- Main Content -->
         <div class="flex-1 lg:ml-64">
@@ -111,80 +117,208 @@
             <!-- Dashboard Content -->
             <div class="py-8">
                 <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <!-- Students Overview -->
-                        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                            <h3 class="text-lg font-semibold mb-4 text-gray-900">Students</h3>
-                            <div class="text-center">
-                                <div class="text-3xl font-bold text-purple-600">
-                                    {{ App\Models\User::where('role', 'student')->whereNull('deleted_at')->where('is_approved', true)->where('registration_status', 'approved')->count() }}
+                    <!-- Statistics Circle Graphs Section -->
+                    <div class="mb-8">
+                        <h2 class="text-xl font-bold text-gray-900 mb-6">System Overview</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <!-- Research Status Distribution -->
+                            <div class="bg-white p-6 rounded-lg shadow-sm border">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-900">Research Status</h3>
+                                <div class="relative">
+                                    <canvas id="researchStatusChart" width="200" height="200"></canvas>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-gray-700">
+                                                {{ array_sum($researchStatus) }}
+                                            </div>
+                                            <div class="text-xs text-gray-500">Total</div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <p class="text-gray-600">Registered students</p>
-                                <a href="{{ route('admin.students.index') }}" 
-                                   class="inline-block mt-3 bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600 transition-colors duration-200">
-                                    Manage Students
-                                </a>
-                            </div>
-                        </div>
-                    
-                        <!-- Teachers Overview -->
-                        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                            <h3 class="text-lg font-semibold mb-4 text-gray-900">Teachers</h3>
-                            <div class="text-center">
-                                <div class="text-3xl font-bold text-green-600">{{ App\Models\User::where('role', 'teacher')->count() }}</div>
-                                <p class="text-gray-600">Active teachers</p>
-                                <a href="{{ route('admin.teachers.index') }}" 
-                                   class="inline-block mt-3 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-colors duration-200">
-                                    Manage Teachers
-                                </a>
-                            </div>
-                        </div>
-                    
-                        <!-- Research Overview -->
-                        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                            <h3 class="text-lg font-semibold mb-4 text-gray-900">Research Papers</h3>
-                            <div class="text-center">
-                                <div class="text-3xl font-bold text-blue-600">{{ App\Models\ResearchPaper::where('status', 'approved')->count() }}</div>
-                                <p class="text-gray-600">Total submissions</p>
-                                <a href="{{ route('admin.research.browse') }}" 
-                                   class="inline-block mt-3 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors duration-200">
-                                    Browse Research
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Additional Stats Row -->
-                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Pending Approvals -->
-                        <!-- Add this to your dashboard grid (after the existing cards) -->
-                        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                            <h3 class="text-lg font-semibold mb-4 text-gray-900">Pending Approvals</h3>
-                            <div class="text-center">
-                                <div class="text-3xl font-bold text-yellow-600">
-                                    {{ App\Models\ResearchPaper::where('status', 'pending')->count() }}
+                                <div class="mt-4 space-y-2">
+                                    @foreach($researchStatus as $status => $count)
+                                    <div class="flex justify-between items-center text-sm">
+                                        <div class="flex items-center">
+                                            <span class="inline-block w-3 h-3 rounded-full mr-2 
+                                                @if($status === 'approved') bg-green-500
+                                                @elseif($status === 'pending') bg-yellow-500
+                                                @else bg-red-500 @endif"></span>
+                                            <span class="capitalize">{{ $status }}</span>
+                                        </div>
+                                        <span class="font-semibold">{{ $count }}</span>
+                                    </div>
+                                    @endforeach
                                 </div>
-                                <p class="text-gray-600">Research papers awaiting review</p>
-                                <a href="{{ route('admin.research.pending') }}" 
-                                class="inline-block mt-3 bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 transition-colors duration-200">
-                                    Review Approvals
-                                </a>
                             </div>
-                        </div>
-                    
-                        <!-- Schools Overview -->
-                        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                            <h3 class="text-lg font-semibold mb-4 text-gray-900">Schools</h3>
-                            <div class="text-center">
-                                <div class="text-2xl font-bold text-indigo-600">
-                                    {{ App\Models\School::count() }}
+
+                            <!-- User Role Distribution -->
+                            <div class="bg-white p-6 rounded-lg shadow-sm border">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-900">User Distribution</h3>
+                                <div class="relative">
+                                    <canvas id="userRoleChart" width="200" height="200"></canvas>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-gray-700">
+                                                {{ array_sum($userRoles) }}
+                                            </div>
+                                            <div class="text-xs text-gray-500">Total</div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <p class="text-gray-600">Participating schools</p>
+                                <div class="mt-4 space-y-2">
+                                    @foreach($userRoles as $role => $count)
+                                    <div class="flex justify-between items-center text-sm">
+                                        <div class="flex items-center">
+                                            <span class="inline-block w-3 h-3 rounded-full mr-2 
+                                                @if($role === 'students') bg-purple-500
+                                                @elseif($role === 'teachers') bg-green-500
+                                                @elseif($role === 'superadmins') bg-blue-500
+                                                @else bg-yellow-500 @endif"></span>
+                                            <span class="capitalize">{{ str_replace('_', ' ', $role) }}</span>
+                                        </div>
+                                        <span class="font-semibold">{{ $count }}</span>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+
+                            <!-- School Research Distribution -->
+                            <div class="bg-white p-6 rounded-lg shadow-sm border">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-900">School Distribution</h3>
+                                <div class="relative">
+                                    <canvas id="schoolChart" width="200" height="200"></canvas>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-gray-700">
+                                                {{ array_sum($topSchools) }}
+                                            </div>
+                                            <div class="text-xs text-gray-500">Research</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 space-y-2 max-h-32 overflow-y-auto custom-scrollbar">
+                                    @php
+                                        $schoolColors = ['bg-indigo-500', 'bg-purple-500', 'bg-pink-500', 'bg-red-500', 'bg-orange-500', 'bg-gray-500'];
+                                    @endphp
+                                    @foreach($topSchools as $school => $count)
+                                    <div class="flex justify-between items-center text-sm">
+                                        <div class="flex items-center truncate">
+                                            <span class="inline-block w-3 h-3 rounded-full mr-2 {{ $schoolColors[$loop->index % 6] }}"></span>
+                                            <span class="truncate" title="{{ $school }}">{{ $school }}</span>
+                                        </div>
+                                        <span class="font-semibold flex-shrink-0 ml-2">{{ $count }}</span>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+
+                            <!-- Strand Research Distribution -->
+                            <div class="bg-white p-6 rounded-lg shadow-sm border">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-900">Strand Distribution</h3>
+                                <div class="relative">
+                                    <canvas id="strandChart" width="200" height="200"></canvas>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-gray-700">
+                                                {{ array_sum($topStrands) }}
+                                            </div>
+                                            <div class="text-xs text-gray-500">Research</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 space-y-2 max-h-32 overflow-y-auto custom-scrollbar">
+                                    @php
+                                        $strandColors = ['bg-teal-500', 'bg-cyan-500', 'bg-blue-500', 'bg-indigo-500', 'bg-purple-500', 'bg-gray-500'];
+                                    @endphp
+                                    @foreach($topStrands as $strand => $count)
+                                    <div class="flex justify-between items-center text-sm">
+                                        <div class="flex items-center truncate">
+                                            <span class="inline-block w-3 h-3 rounded-full mr-2 {{ $strandColors[$loop->index % 6] }}"></span>
+                                            <span class="truncate" title="{{ $strand }}">{{ $strand }}</span>
+                                        </div>
+                                        <span class="font-semibold flex-shrink-0 ml-2">{{ $count }}</span>
+                                    </div>
+                                    @endforeach
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                
+                    <!-- Summary Cards Section -->
+                    <div class="mb-8">
+                        <h2 class="text-xl font-bold text-gray-900 mb-6">Quick Statistics</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Students Overview -->
+                            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-900">Students</h3>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-purple-600">
+                                        {{ $summaryStats['students'] }}
+                                    </div>
+                                    <p class="text-gray-600">Registered students</p>
+                                    <a href="{{ route('admin.students.index') }}" 
+                                       class="inline-block mt-3 bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600 transition-colors duration-200">
+                                        Manage Students
+                                    </a>
+                                </div>
+                            </div>
+                        
+                            <!-- Teachers Overview -->
+                            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-900">Teachers</h3>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-green-600">{{ $summaryStats['teachers'] }}</div>
+                                    <p class="text-gray-600">Active teachers</p>
+                                    <a href="{{ route('admin.teachers.index') }}" 
+                                       class="inline-block mt-3 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-colors duration-200">
+                                        Manage Teachers
+                                    </a>
+                                </div>
+                            </div>
+                        
+                            <!-- Research Overview -->
+                            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-900">Research Papers</h3>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-blue-600">{{ $summaryStats['research_papers'] }}</div>
+                                    <p class="text-gray-600">Total submissions</p>
+                                    <a href="{{ route('admin.research.browse') }}" 
+                                       class="inline-block mt-3 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors duration-200">
+                                        Browse Research
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Stats Row -->
+                        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Pending Approvals -->
+                            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-900">Pending Approvals</h3>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-yellow-600">
+                                        {{ $summaryStats['pending_approvals'] }}
+                                    </div>
+                                    <p class="text-gray-600">Research papers awaiting review</p>
+                                    <a href="{{ route('admin.research.pending') }}" 
+                                    class="inline-block mt-3 bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 transition-colors duration-200">
+                                        Review Approvals
+                                    </a>
+                                </div>
+                            </div>
+                        
+                            <!-- Schools Overview -->
+                            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-900">Schools</h3>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-indigo-600">
+                                        {{ $summaryStats['schools'] }}
+                                    </div>
+                                    <p class="text-gray-600">Participating schools</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -193,15 +327,46 @@
     <!-- Overlay for mobile -->
     <div class="lg:hidden fixed inset-0 bg-gray-600 bg-opacity-50 z-30 hidden" id="sidebar-overlay"></div>
 
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Custom scrollbar for the lists */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 2px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 2px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+
     <script>
         // Mobile menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        });
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+        
+        // Prevent body scroll when sidebar is open on mobile
+        if (!sidebar.classList.contains('-translate-x-full')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
 
         // Close sidebar when clicking overlay
         document.getElementById('sidebar-overlay').addEventListener('click', function() {
@@ -221,6 +386,170 @@
                     
                     sidebar.classList.add('-translate-x-full');
                     overlay.classList.add('hidden');
+                }
+            });
+        });
+
+        // Chart.js initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Colors for charts
+            const colors = {
+                researchStatus: ['#10B981', '#F59E0B', '#EF4444'],
+                userRoles: ['#8B5CF6', '#10B981', '#3B82F6', '#F59E0B'],
+                schools: ['#6366F1', '#8B5CF6', '#EC4899', '#EF4444', '#F59E0B', '#6B7280'],
+                strands: ['#14B8A6', '#06B6D4', '#3B82F6', '#6366F1', '#8B5CF6', '#6B7280']
+            };
+
+            // Research Status Chart
+            const researchStatusCtx = document.getElementById('researchStatusChart').getContext('2d');
+            new Chart(researchStatusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Approved', 'Pending', 'Rejected'],
+                    datasets: [{
+                        data: [
+                            {{ $researchStatus['approved'] }},
+                            {{ $researchStatus['pending'] }},
+                            {{ $researchStatus['rejected'] }}
+                        ],
+                        backgroundColor: colors.researchStatus,
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // User Role Distribution Chart
+            const userRoleCtx = document.getElementById('userRoleChart').getContext('2d');
+            new Chart(userRoleCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Students', 'Teachers', 'Superadmins', 'Pending Approval'],
+                    datasets: [{
+                        data: [
+                            {{ $userRoles['students'] }},
+                            {{ $userRoles['teachers'] }},
+                            {{ $userRoles['superadmins'] }},
+                            {{ $userRoles['pending_approval'] }}
+                        ],
+                        backgroundColor: colors.userRoles,
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // School Research Distribution Chart
+            const schoolCtx = document.getElementById('schoolChart').getContext('2d');
+            new Chart(schoolCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: {!! json_encode(array_keys($topSchools)) !!},
+                    datasets: [{
+                        data: {!! json_encode(array_values($topSchools)) !!},
+                        backgroundColor: colors.schools,
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} research papers (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Strand Research Distribution Chart
+            const strandCtx = document.getElementById('strandChart').getContext('2d');
+            new Chart(strandCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: {!! json_encode(array_keys($topStrands)) !!},
+                    datasets: [{
+                        data: {!! json_encode(array_values($topStrands)) !!},
+                        backgroundColor: colors.strands,
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} research papers (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
                 }
             });
         });

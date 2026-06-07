@@ -13,7 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            //'student.access' => \App\Http\Middleware\CheckStudentAccess::class,
         ]);
+
+        $middleware->append(\App\Http\Middleware\ForceLargeUploadLimit::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

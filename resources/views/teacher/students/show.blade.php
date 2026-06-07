@@ -3,8 +3,9 @@
     
     <div class="flex min-h-screen pt-16">
         <!-- Vertical Navbar -->
-        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
-            <div class="pt-16">
+        <nav class="bg-blue-900 w-64 min-h-screen fixed left-0 top-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" 
+        id="sidebar"
+        style="overflow-y: auto; max-height: 100vh; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">            <div class="pt-16">
                 <div class="p-6">
                     <!-- Logo and Title -->
                     <div class="text-center mb-8">
@@ -30,24 +31,18 @@
                                 Home
                             </a>
                         </li>
+
                         <li>
-                            <a href="{{ route('teacher.registrations.pending') }}" 
+                            <a href="{{ route('teacher.whitelist.index') }}" 
                                class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
                                 <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                    <path fill-rule="evenodd" d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" clip-rule="evenodd"></path>
+                                    <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"></path>
                                 </svg>
-                                Student Registration
+                                Manage Whitelist
                             </a>
                         </li>
-                        <li>
-                            <a href="{{ route('teacher.research.index') }}" 
-                               class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
-                               <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
-                              </svg>
-                                Student Submission
-                            </a>
-                        </li>
+
                         <li>
                             <a href="{{ route('teacher.students.index') }}" 
                                class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
@@ -55,6 +50,16 @@
                                     <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
                                 </svg>
                                 Student Account
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ route('teacher.research.index') }}" 
+                               class="flex items-center text-white hover:bg-blue-800 rounded-lg px-4 py-3 transition-colors duration-200">
+                               <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
+                              </svg>
+                                Review Research
                             </a>
                         </li>
                         <li>
@@ -80,132 +85,201 @@
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button class="lg:hidden fixed top-4 left-4 z-50 bg-blue-900 text-white p-2 rounded-md shadow-lg" id="menu-toggle">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
 
         <!-- Main Content -->
         <div class="flex-1 lg:ml-64">
-            <!-- Page Header inside main content -->
-            <div class="bg-white border-b border-gray-200">
-                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                    <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                        {{ __('Student Details') }} - {{ Auth::user()->school->name }}
-                    </h2>
+            <!-- Enhanced Page Header -->
+            <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+                <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-blue-100 text-sm font-medium mb-2">{{ Auth::user()->school->name }}</p>
+                            <h1 class="text-4xl font-bold">{{ $student->name }}</h1>
+                            <p class="text-blue-100 mt-2">{{ $student->email }}</p>
+                        </div>
+                        <a href="{{ route('teacher.students.index') }}" 
+                           class="inline-flex items-center px-4 py-2 bg-blue-500 hover:bg-blue-400 rounded-lg transition text-white font-medium">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                            Back to Students
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <!-- Original Content (Unchanged) -->
-            <div class="py-12">
-                <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                        <div class="p-6 bg-white border-b border-gray-200">
-                            <div class="flex justify-between items-center mb-6">
-                                <h3 class="text-lg font-semibold">Student Information: {{ $student->name }}</h3>
-                                <a href="{{ route('teacher.students.index') }}" 
-                                   class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
-                                    Back to Students
-                                </a>
+            <!-- Main Content -->
+            <div class="py-8 bg-gray-50 min-h-screen">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <!-- Registration Status -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 {{ $student->registration_status === 'approved' ? 'border-green-500' : ($student->registration_status === 'rejected' ? 'border-red-500' : 'border-yellow-500') }}">
+                            <p class="text-gray-600 text-sm font-medium">Registration Status</p>
+                            <div class="mt-2">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold
+                                    {{ $student->registration_status === 'approved' ? 'bg-green-100 text-green-800' : 
+                                       ($student->registration_status === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800') }}">
+                                    {{ ucfirst($student->registration_status) }}
+                                </span>
                             </div>
+                        </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <!-- Student Information -->
-                                <div>
-                                    <h4 class="text-md font-semibold mb-4 text-gray-700">Student Details</h4>
-                                    <div class="space-y-4">
-                                        <div>
-                                            <label class="block text-sm font-medium text-gray-500">Full Name</label>
-                                            <p class="mt-1 text-sm text-gray-900">{{ $student->name }}</p>
-                                        </div>
-                                        <div>
-                                            <label class="block text-sm font-medium text-gray-500">Email Address</label>
-                                            <p class="mt-1 text-sm text-gray-900">{{ $student->email }}</p>
-                                        </div>
-                                        <div>
-                                            <label class="block text-sm font-medium text-gray-500">School</label>
-                                            <p class="mt-1 text-sm text-gray-900">{{ $student->school->name }}</p>
-                                        </div>
-                                        <div>
-                                            <label class="block text-sm font-medium text-gray-500">Registration Status</label>
-                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
-                                                {{ $student->registration_status === 'approved' ? 'bg-green-100 text-green-800' : 
-                                                   ($student->registration_status === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800') }}">
-                                                {{ ucfirst($student->registration_status) }}
-                                            </span>
-                                        </div>
-                                        <div>
-                                            <label class="block text-sm font-medium text-gray-500">Approved By</label>
-                                            <p class="mt-1 text-sm text-gray-900">{{ $student->approver->name ?? 'Not approved' }}</p>
-                                        </div>
-                                        @if($student->deleted_at)
-                                        <div>
-                                            <label class="block text-sm font-medium text-gray-500">Account Status</label>
-                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                                                Deactivated
-                                            </span>
-                                            <p class="mt-1 text-xs text-gray-500">Deactivated on: {{ $student->deleted_at->format('M j, Y g:i A') }}</p>
-                                        </div>
-                                        @endif
-                                    </div>
+                        <!-- Account Status -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 {{ $student->trashed() ? 'border-red-500' : 'border-green-500' }}">
+                            <p class="text-gray-600 text-sm font-medium">Account Status</p>
+                            <div class="mt-2">
+                                @if($student->trashed())
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-red-100 text-red-800">
+                                        Deactivated
+                                    </span>
+                                    <p class="text-xs text-gray-500 mt-2">Deactivated on: {{ $student->deleted_at->format('M j, Y') }}</p>
+                                @else
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-green-100 text-green-800">
+                                        Active
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+
+                        <!-- Research Count -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-blue-500">
+                            <p class="text-gray-600 text-sm font-medium">Research Papers</p>
+                            <p class="text-3xl font-bold text-gray-900 mt-2">{{ $student->researchPapers->count() }}</p>
+                            <p class="text-xs text-gray-500 mt-2">
+                                @php
+                                    $approved = $student->researchPapers->where('status', 'approved')->count();
+                                @endphp
+                                {{ $approved }} approved
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Left Column: Student Information -->
+                        <div class="lg:col-span-1">
+                            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                                <!-- Card Header -->
+                                <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                                    <h3 class="text-lg font-semibold text-gray-900">Student Information</h3>
                                 </div>
 
-                                <!-- Research Papers -->
-                                <div>
-                                    <h4 class="text-md font-semibold mb-4 text-gray-700">Research Papers</h4>
+                                <!-- Card Body -->
+                                <div class="px-6 py-4 space-y-6">
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Full Name</p>
+                                        <p class="mt-2 text-lg font-medium text-gray-900">{{ $student->name }}</p>
+                                    </div>
+
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">LRN</p>
+                                        <p class="mt-2 text-lg font-mono font-medium text-gray-900">{{ $student->lrn }}</p>
+                                    </div>
+
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Email</p>
+                                        <p class="mt-2 text-sm text-blue-600 break-all">{{ $student->email }}</p>
+                                    </div>
+
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">School</p>
+                                        <p class="mt-2 text-sm text-gray-900">{{ $student->school->name }}</p>
+                                    </div>
+
+                                    @if($student->strand)
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Strand</p>
+                                        <p class="mt-2 text-sm text-gray-900">{{ $student->strand->name }}</p>
+                                    </div>
+                                    @endif
+
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Joined</p>
+                                        <p class="mt-2 text-sm text-gray-900">{{ $student->created_at->format('M j, Y') }}</p>
+                                    </div>
+
+                                    @if($student->approver_id)
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Approved By</p>
+                                        <p class="mt-2 text-sm text-gray-900">{{ $student->approver->name }}</p>
+                                    </div>
+                                    @endif
+                                </div>
+
+                                <!-- Action Button -->
+                                @if(!$student->trashed())
+                                <div class="bg-gray-50 px-6 py-4 border-t border-gray-200">
+                                    <form action="{{ route('teacher.students.destroy', $student->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" 
+                                                onclick="return confirm('Deactivate {{ $student->name }}? They won\\'t be able to login.')"
+                                                class="w-full inline-flex justify-center items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition font-medium">
+                                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                            </svg>
+                                            Deactivate Account
+                                        </button>
+                                    </form>
+                                </div>
+                                @else
+                                <div class="bg-red-50 px-6 py-4 border-t border-red-200">
+                                    <p class="text-sm text-red-700 font-medium">
+                                        This account has been deactivated
+                                    </p>
+                                </div>
+                                @endif
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Research Papers -->
+                        <div class="lg:col-span-2">
+                            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                                <!-- Card Header -->
+                                <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                                    <h3 class="text-lg font-semibold text-gray-900">Research Papers</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Submitted research by this student</p>
+                                </div>
+
+                                <!-- Card Body -->
+                                <div class="px-6 py-6">
                                     @if($student->researchPapers->count() > 0)
-                                        <div class="space-y-3">
+                                        <div class="space-y-4">
                                             @foreach($student->researchPapers as $paper)
-                                                <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50">
-                                                    <div class="flex justify-between items-start">
-                                                        <div>
-                                                            <h5 class="font-medium text-gray-900">{{ $paper->title }}</h5>
-                                                            <p class="text-sm text-gray-500 mt-1">
-                                                                {{ Str::limit($paper->abstract, 120) }}
+                                                <div class="border border-gray-200 rounded-lg p-5 hover:shadow-md hover:border-gray-300 transition">
+                                                    <div class="flex justify-between items-start gap-4">
+                                                        <div class="flex-1">
+                                                            <h4 class="text-base font-semibold text-gray-900 mb-2">{{ $paper->title }}</h4>
+                                                            <p class="text-sm text-gray-600 line-clamp-2 mb-3">
+                                                                {{ Str::limit($paper->abstract, 150) }}
                                                             </p>
+                                                            <div class="flex flex-wrap gap-3 text-xs text-gray-500">
+                                                                <span>📅 {{ $paper->created_at->format('M j, Y') }}</span>
+                                                                @if($paper->file_path)
+                                                                    <span class="text-blue-600 font-medium">📎 PDF</span>
+                                                                @endif
+                                                            </div>
                                                         </div>
-                                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap
                                                             {{ $paper->status === 'approved' ? 'bg-green-100 text-green-800' : 
                                                                ($paper->status === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800') }}">
                                                             {{ ucfirst($paper->status) }}
                                                         </span>
                                                     </div>
-                                                    <div class="mt-2 text-xs text-gray-400">
-                                                        Submitted: {{ $paper->created_at->format('M j, Y') }}
-                                                        @if($paper->file_path)
-                                                            • <span class="text-blue-500">File Attached</span>
-                                                        @endif
-                                                    </div>
                                                 </div>
                                             @endforeach
                                         </div>
                                     @else
-                                        <div class="text-center py-8">
-                                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        <div class="text-center py-12">
+                                            <svg class="mx-auto h-16 w-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                                             </svg>
-                                            <h3 class="mt-2 text-sm font-medium text-gray-900">No research papers</h3>
-                                            <p class="mt-1 text-sm text-gray-500">This student hasn't submitted any research papers yet.</p>
+                                            <h4 class="mt-4 text-lg font-medium text-gray-900">No Research Papers</h4>
+                                            <p class="mt-2 text-sm text-gray-500">This student hasn't submitted any research papers yet.</p>
                                         </div>
                                     @endif
                                 </div>
                             </div>
-
-                            <!-- Action Buttons -->
-                            @if(!$student->trashed())
-                            <div class="mt-8 pt-6 border-t border-gray-200">
-                                <form action="{{ route('teacher.students.destroy', $student->id) }}" method="POST" class="inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" 
-                                            onclick="return confirm('Deactivate {{ $student->name }}? Their research papers will be preserved but they won\\'t be able to login.')"
-                                            class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
-                                        Deactivate Account
-                                    </button>
-                                </form>
-                            </div>
-                            @endif
                         </div>
                     </div>
                 </div>
@@ -218,13 +292,20 @@
 
     <script>
         // Mobile menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        });
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+        
+        // Prevent body scroll when sidebar is open on mobile
+        if (!sidebar.classList.contains('-translate-x-full')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    });
 
         // Close sidebar when clicking overlay
         document.getElementById('sidebar-overlay').addEventListener('click', function() {
